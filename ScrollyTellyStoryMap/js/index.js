@@ -1,0 +1,92 @@
+import { SlideDeck } from './slidedeck.js';
+
+const map = L.map('map', { scrollWheelZoom: false }).setView([41.2033, -77.1945], 7);
+
+// ## The Base Tile Layer
+const baseTileLayer = L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png', {
+  maxZoom: 16,
+  attribution: '&copy; <a href="https://stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://stamen.com/" target="_blank">Stamen Design</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
+});
+baseTileLayer.addTo(map);
+
+// ## Interface Elements
+const container = document.querySelector('.slide-section');
+const slides = document.querySelectorAll('.slide');
+
+const slideOptions = {
+  'title-slide': {
+    style: (feature) => {
+      return {
+        stroke: false,
+        fillColor: '#002A86',
+        fillOpacity: 0.5,
+      };
+    },
+    onEachFeature: (feature, layer) => {
+      layer.bindTooltip(feature.properties.label);
+    },
+  },
+  'second-slide': {
+    style: (feature) => {
+      return {
+        color: 'black',
+        fillColor: '#002A86',
+        fillOpacity: 0.5,
+      };
+    },
+    onEachFeature: (feature, layer) => {
+      layer.bindTooltip(feature.properties.COUNTY_NAME, {
+        direction: 'top',
+        offset: [0, -8],
+        sticky: false,
+        className: 'map-tooltip'
+      }
+      );
+    },
+  },
+  'third-slide': {
+    style: (feature) => {
+      const isCentreCounty = feature.properties.COUNTY_NAME === 'CENTRE';
+      return {
+        color: 'black',
+        fillColor: '#867d00',
+        fillOpacity: isCentreCounty ? 0.8 : 0,
+      };
+    },
+    onEachFeature: (feature, layer) => {
+      layer.bindTooltip(feature.properties.COUNTY_NAME, {
+        direction: 'top',
+        offset: [0, -8],
+        sticky: false,
+        className: 'map-tooltip'
+      }
+      );
+    },
+  },
+  'fourth-slide': {
+    style: (feature) => {
+      return {
+        color: 'black',
+        fillColor: '#002A86',
+        fillOpacity: 0.5,
+      };
+    },
+    onEachFeature: (feature, layer) => {
+      layer.bindTooltip(feature.properties.HOME_COUNT, {
+        direction: 'top',
+        offset: [0, -8],
+        sticky: false,
+        className: 'map-tooltip'
+      }
+      );
+    },
+},
+};
+
+// ## The SlideDeck object
+const deck = new SlideDeck(container, slides, map, slideOptions);
+
+document.addEventListener('scroll', () => deck.calcCurrentSlideIndex());
+
+deck.preloadFeatureCollections();
+deck.syncMapToCurrentSlide();
