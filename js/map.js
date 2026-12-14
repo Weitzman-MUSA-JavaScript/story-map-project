@@ -1,7 +1,7 @@
 /* First, define what constitutes a small screen.
 This will affect the zoom parameter for each chapter. */
 
-var smallMedia = window.matchMedia("(max-width: 600px)").matches;
+var smallMedia = window.matchMedia('(max-width: 600px)').matches;
 
 var initLoad = true;
 
@@ -13,16 +13,16 @@ var layerTypes = {
   'symbol': ['icon-opacity', 'text-opacity'],
   'raster': ['raster-opacity'],
   'fill-extrusion': ['fill-extrusion-opacity'],
-  'heatmap': ['heatmap-opacity']
-}
+  'heatmap': ['heatmap-opacity'],
+};
 
-// var that holds possible alignments 
+// var that holds possible alignments
 var alignments = {
   'left': 'lefty',
   'center': 'centered',
   'right': 'righty',
-  'full': 'fully'
-}
+  'full': 'fully',
+};
 
 // gets the type of layer
 function getLayerPaintType(layer) {
@@ -36,8 +36,8 @@ function setLayerOpacity(layer) {
   paintProps.forEach(function (prop) {
     var options = {};
     if (layer.duration) {
-      var transitionProp = prop + "-transition";
-      options = { "duration": layer.duration };
+      var transitionProp = prop + '-transition';
+      options = { 'duration': layer.duration };
       map.setPaintProperty(layer.layer, transitionProp, options);
     }
     map.setPaintProperty(layer.layer, prop, layer.opacity, options);
@@ -59,9 +59,9 @@ if (config.topTitle) {
 }
 
 if (config.title) {
-  var titleText = document.createElement('h1');
-  titleText.innerText = config.title;
-  header.appendChild(titleText);
+  var titleHeading = document.createElement('h1');
+  titleHeading.innerText = config.title;
+  header.appendChild(titleHeading);
 }
 
 if (config.subtitle) {
@@ -77,7 +77,7 @@ if (config.byline) {
 }
 
 if (config.description) {
-  var descriptionText = document.createElement("div");
+  var descriptionText = document.createElement('div');
   descriptionText.innerHTML = config.description;
   header.appendChild(descriptionText);
 }
@@ -94,24 +94,24 @@ functions will loop through the chapters in the config.js file,
 create the vignette elements and assign them their respective content */
 config.chapters.forEach((record, idx) => {
   // 2 variables that hold each vignette, the chapter
-  // element will go in the container element  
+  // element will go in the container element
   var container = document.createElement('div');
   var chapter = document.createElement('div');
 
   // Adds a class to the vignette
-  chapter.classList.add("br3");
+  chapter.classList.add('br3');
   // Adds all the content to the vignette's div
   chapter.innerHTML = record.chapterDiv;
   // Sets the id for the vignette and adds the step css attribute
-  container.setAttribute("id", record.id);
-  container.classList.add("step");
+  container.setAttribute('id', record.id);
+  container.classList.add('step');
   // only use chapterDiv if it exists
   if (record.chapterDiv) {
     chapter.innerHTML = record.chapterDiv;
   }
 
   chapter.innerHTML = record.chapterDiv || '';
-  
+
   if (record.title) {
     var title = document.createElement('h3');
     title.innerText = record.title;
@@ -129,7 +129,6 @@ config.chapters.forEach((record, idx) => {
     image.src = record.image;
     chapter.appendChild(image);
   }
-
 
   container.setAttribute('id', record.id);
 
@@ -174,10 +173,10 @@ mapboxgl.accessToken = config.accessToken;
 
 // Honestly, don't know what this does
 const transformRequest = (url) => {
-  const hasQuery = url.indexOf("?") !== -1;
+  const hasQuery = url.indexOf('?') !== -1;
   const suffix = hasQuery
-    ? "&pluginName=scrollytellingV2"
-    : "?pluginName=scrollytellingV2";
+    ? '&pluginName=scrollytellingV2'
+    : '?pluginName=scrollytellingV2';
   return {
     url: url + suffix,
   };
@@ -205,12 +204,12 @@ var map = new mapboxgl.Map({
   style: config.style,
   center: initialView.center,
   zoom: initialView.zoom,
-  //zoom: startingZoom,
+  // zoom: startingZoom,
   bearing: initialView.bearing,
   pitch: initialView.pitch,
   interactive: true,
   projection: config.projection,
-  transformRequest: transformRequest
+  transformRequest: transformRequest,
 
 });
 
@@ -226,7 +225,7 @@ map.touchZoomRotate.disable();
 if (config.inset) {
   map.addControl(
     new GlobeMinimap({ ...config.insetOptions }),
-    config.insetPosition
+    config.insetPosition,
   );
 }
 
@@ -283,16 +282,16 @@ restaurantSearchControl.className = 'restaurant-search-control map-tools-hidden'
 
 const rentChangeLegend = document.createElement('div');
 rentChangeLegend.className = 'rent-change-legend map-tools-hidden';
-const rentPriceLegendContent =
-  '<strong>Median Monthly Rent</strong>' +
-  '<span>2023 estimate, 2024 dollars</span>' +
-  '<div class="rent-price-ramp" aria-hidden="true"></div>' +
-  '<div class="rent-change-labels"><span>$1,100</span><span>$2,400</span><span>$3,600+</span></div>';
-const rentChangeLegendContent =
-  '<strong>Median Rent Change</strong>' +
-  '<span>2018 to 2023, monthly dollars</span>' +
-  '<div class="rent-change-ramp" aria-hidden="true"></div>' +
-  '<div class="rent-change-labels"><span>Decrease</span><span>No change</span><span>Increase</span></div>';
+const rentPriceLegendContent
+  = '<strong>Median Monthly Rent</strong>'
+    + '<span>2023 estimate, 2024 dollars</span>'
+    + '<div class="rent-price-ramp" aria-hidden="true"></div>'
+    + '<div class="rent-change-labels"><span>$1,100</span><span>$2,400</span><span>$3,600+</span></div>';
+const rentChangeLegendContent
+  = '<strong>Median Rent Change</strong>'
+    + '<span>2018 to 2023, monthly dollars</span>'
+    + '<div class="rent-change-ramp" aria-hidden="true"></div>'
+    + '<div class="rent-change-labels"><span>Decrease</span><span>No change</span><span>Increase</span></div>';
 rentChangeLegend.innerHTML = rentPriceLegendContent;
 document.body.appendChild(rentChangeLegend);
 
@@ -321,8 +320,8 @@ document.body.appendChild(restaurantSearchControl);
 
 const updateMapToolsVisibility = () => {
   const firstChapter = document.getElementById(config.chapters[0].id);
-  const showControls = firstChapter &&
-    firstChapter.getBoundingClientRect().top < window.innerHeight * 0.6;
+  const showControls = firstChapter
+    && firstChapter.getBoundingClientRect().top < window.innerHeight * 0.6;
 
   resetViewButton.classList.toggle('map-tools-hidden', !showControls);
   zoomControls.classList.toggle('map-tools-hidden', !showControls);
@@ -356,7 +355,7 @@ const applyRestaurantSearch = (exactMatch = false) => {
     map.setLayoutProperty(
       restaurantMarkerLayerId,
       'visibility',
-      searchTerm ? 'visible' : 'none'
+      searchTerm ? 'visible' : 'none',
     );
   }
 };
@@ -371,14 +370,14 @@ map.once('load', () => {
   const restaurantLayer = map.getLayer(restaurantLayerId);
   if (restaurantLayer && !map.getLayer(restaurantMarkerLayerId)) {
     map.addLayer({
-      id: restaurantMarkerLayerId,
-      type: 'circle',
-      source: restaurantLayer.source,
+      'id': restaurantMarkerLayerId,
+      'type': 'circle',
+      'source': restaurantLayer.source,
       'source-layer': restaurantLayer['source-layer'],
-      layout: {
+      'layout': {
         visibility: 'none',
       },
-      paint: {
+      'paint': {
         'circle-color': '#e96138',
         'circle-radius': 6,
         'circle-stroke-color': '#ffffff',
@@ -395,19 +394,19 @@ map.once('load', () => {
 // instantiate the scrollama
 var scroller = scrollama();
 
-// add clicking on 
-map.on("load", function () {
+// add clicking on
+map.on('load', function () {
   map.on('click', 'neighborhoods', (event) => {
     const activeRentChapter = ['median_rent', 'third-identifier', 'last-chapter'].some((id) =>
-      document.getElementById(id)?.classList.contains('active')
+      document.getElementById(id)?.classList.contains('active'),
     );
     if (!activeRentChapter) return;
 
     const properties = event.features?.[0]?.properties;
     if (!properties) return;
 
-    const areaName = properties.Official_SBA_name ||
-      properties['Sub-Borough Area'] || 'Unknown area';
+    const areaName = properties.Official_SBA_name
+      || properties['Sub-Borough Area'] || 'Unknown area';
     const rent2018 = Number(properties['2018']);
     const rent2023 = Number(properties['2023']);
     const rentChange = rent2023 - rent2018;
@@ -422,19 +421,19 @@ map.on("load", function () {
       '<': '&lt;',
       '>': '&gt;',
       '"': '&quot;',
-      "'": '&#39;'
+      "'": '&#39;',
     })[character]);
 
     const activeChapterId = config.chapters.find((chapter) =>
-      document.getElementById(chapter.id)?.classList.contains('active')
+      document.getElementById(chapter.id)?.classList.contains('active'),
     )?.id;
     const popupContent = activeChapterId === 'median_rent'
-      ? `<strong>${escapedAreaName}</strong><br>` +
-        `2023 median rent: ${formatRent(rent2023)}`
-      : `<strong>${escapedAreaName}</strong><br>` +
-        `2018 median gross rent: ${formatRent(rent2018)}<br>` +
-        `2023 median gross rent: ${formatRent(rent2023)}<br>` +
-        `Change (2023 minus 2018): ${formatRentChange(rentChange)}`;
+      ? `<strong>${escapedAreaName}</strong><br>`
+      + `2023 median rent: ${formatRent(rent2023)}`
+      : `<strong>${escapedAreaName}</strong><br>`
+        + `2018 median gross rent: ${formatRent(rent2018)}<br>`
+        + `2023 median gross rent: ${formatRent(rent2023)}<br>`
+        + `Change (2023 minus 2018): ${formatRentChange(rentChange)}`;
 
     new mapboxgl.Popup()
       .setLngLat(event.lngLat)
@@ -444,7 +443,7 @@ map.on("load", function () {
 
   map.on('mouseenter', 'neighborhoods', () => {
     const rentChapterActive = ['median_rent', 'third-identifier', 'last-chapter'].some((id) =>
-      document.getElementById(id)?.classList.contains('active')
+      document.getElementById(id)?.classList.contains('active'),
     );
     if (rentChapterActive) {
       map.getCanvas().style.cursor = 'pointer';
@@ -460,7 +459,7 @@ map.on("load", function () {
       'type': 'raster-dem',
       'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
       'tileSize': 512,
-      'maxzoom': 14
+      'maxzoom': 14,
     });
     // add the DEM source as a terrain layer with exaggerated height
     map.setTerrain({ 'source': 'mapbox-dem', 'exaggeration': 1.5 });
@@ -472,21 +471,20 @@ map.on("load", function () {
       'paint': {
         'sky-type': 'atmosphere',
         'sky-atmosphere-sun': [0.0, 0.0],
-        'sky-atmosphere-sun-intensity': 15
-      }
+        'sky-atmosphere-sun-intensity': 15,
+      },
     });
   };
-
 
   // setup the instance, pass callback functions
   scroller
     .setup({
       step: '.step',
       offset: 0.5,
-      progress: true
+      progress: true,
     })
-    .onStepEnter(async response => {
-      var current_chapter = config.chapters.findIndex(chap => chap.id === response.element.id);
+    .onStepEnter(async (response) => {
+      var current_chapter = config.chapters.findIndex((chap) => chap.id === response.element.id);
       var chapter = config.chapters[current_chapter];
 
       const rentLegendChapters = [
@@ -497,7 +495,7 @@ map.on("load", function () {
       ];
       rentChangeLegend.classList.toggle(
         'map-tools-hidden',
-        !rentLegendChapters.includes(chapter.id)
+        !rentLegendChapters.includes(chapter.id),
       );
 
       if (chapter.id === 'median_rent_wonder' || chapter.id === 'third-identifier') {
@@ -558,7 +556,7 @@ map.on("load", function () {
           map.rotateTo(rotateNumber + 180, {
             duration: 30000, easing: function (t) {
               return t;
-            }
+            },
           });
         });
       }
@@ -569,12 +567,12 @@ map.on("load", function () {
         });
       }
     })
-    .onStepExit(response => {
-      var chapter = config.chapters.find(chap => chap.id === response.element.id);
+    .onStepExit((response) => {
+      var chapter = config.chapters.find((chap) => chap.id === response.element.id);
       response.element.classList.remove('active');
       if (
-        chapter.id === 'third-identifier' ||
-        (chapter.id === 'median_rent_wonder' && response.direction === 'up')
+        chapter.id === 'third-identifier'
+        || (chapter.id === 'median_rent_wonder' && response.direction === 'up')
       ) {
         restaurantSearch.value = '';
         applyRestaurantSearch();
@@ -590,9 +588,7 @@ map.on("load", function () {
       }
     });
 
-
   if (config.auto) {
     document.querySelectorAll('[data-scrollama-index="0"]')[0].scrollIntoView();
   }
 });
-

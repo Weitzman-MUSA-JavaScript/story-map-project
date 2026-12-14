@@ -5,14 +5,12 @@ const map = L.map('map', { scrollWheelZoom: false }).setView([42.3126, -71.0407]
 
 // 2. Define the base tile layer URL and options
 var openStreetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 15,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  maxZoom: 15,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 });
 
 // 3. Add the layer to the map
 openStreetMap.addTo(map);
-
-
 
 // // ## The Base Tile Layer
 // const baseTileLayer = L.tileLayer('https://tiles.stadiamaps.com/tiles/stamen_watercolor/{z}/{x}/{y}.jpg', {

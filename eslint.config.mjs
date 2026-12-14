@@ -18,6 +18,10 @@ export default defineConfig([
     languageOptions: {
       globals: {
         L: 'readonly',
+        config: 'writable',
+        mapboxgl: 'readonly',
+        scrollama: 'readonly',
+        GlobeMinimap: 'readonly',
         ...globals.browser,
       },
     },
