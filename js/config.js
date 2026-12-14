@@ -61,7 +61,7 @@ var config = {
       title: 'THE STREETSCAPE OF NYC',
       //
       description: 'NYC\'s melting pot of cultures is reflected in the cuisines, bodegas, and shops you can find all across the city.  As you look at the map, you\'ll see recognizable chains, but also plenty of smaller businesses you have yet to discover.'
-        + '<br><br> Storefronts are one visible way neighborhoods change. Shifts in a city\'s streetscape can raise questions about who gets to shape a neighborhood—and who can afford to stay. <br>',
+        + '<br><br> Storefronts are one visible way neighborhoods change. Shifts in a city\'s streetscape can raise questions about who gets to shape a neighborhood and who can afford to stay. <br>',
       image: 'images/melting_pot.jpg',
 
       location: {
