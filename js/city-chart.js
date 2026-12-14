@@ -36,9 +36,9 @@ function renderCityChart(container, rows) {
     svg.append(svgElement('line', { x1: 65, x2: 665, y1: y(count), y2: y(count), stroke: '#FFFFFF' }));
     svg.append(svgElement('text', { 'x': 57, 'y': y(count) + 5, 'text-anchor': 'end' }, count.toLocaleString('en-US')));
   }
-  svg.append(svgElement('polyline', { 'points': points.map((p) => `${p.x},${p.y}`).join(' '), 'fill': 'none', 'stroke': '#0f4d90', 'stroke-width': 3 }));
+  svg.append(svgElement('polyline', { 'points': points.map((p) => `${p.x},${p.y}`).join(' '), 'fill': 'none', 'stroke': '#2e607b', 'stroke-width': 3 }));
   for (const point of points) {
-    const circle = svgElement('circle', { cx: point.x, cy: point.y, r: 4, fill: '#0f4d90' });
+    const circle = svgElement('circle', { cx: point.x, cy: point.y, r: 4, fill: '#2e607b' });
     circle.append(svgElement('title', {}, `${point.year}: ${point.total.toLocaleString('en-US')} victims`));
     svg.append(circle);
     svg.append(svgElement('text', { 'x': point.x, 'y': 334, 'text-anchor': 'middle', 'class': 'chart-year' }, point.year));

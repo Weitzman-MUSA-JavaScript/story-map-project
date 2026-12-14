@@ -5,6 +5,7 @@ import { renderCityChart } from './city-chart.js';
 import { validateCity, validateTracts } from './data-validation.js';
 import { createStageTransition } from './stage-transition.js';
 import { initializeAddressSearch } from './address-search.js';
+import { renderBurdenShares } from './burden-share.js';
 import { rateBins, unavailableColor, transitionColors, tractStyle, tractFillOpacity } from './map-styles.js';
 
 const status = document.querySelector('#load-status');
@@ -35,8 +36,8 @@ function tractDetails(feature) {
   const content = document.createElement('div');
   const lines = [
     p.name,
-    `2020–2022: ${p.peakCount} shooting-victim occurrences; rate ${p.peakRate}`,
-    `2023–2025: ${p.recentCount} shooting-victim occurrences; rate ${p.recentRate}`,
+    `2020–2022: ${p.peakCount} recorded firearm injuries; rate ${p.peakRate}`,
+    `2023–2025: ${p.recentCount} recorded firearm injuries; rate ${p.recentRate}`,
     'Rates: firearm injury rates per 10,000 resident population per year',
     `Fixed ACS 2020–2024 population: ${p.population}`,
     p.transition,
@@ -123,6 +124,8 @@ async function initializeMap() {
     document.querySelector('#transition-counts').textContent = Object.keys(transitionColors)
       .map((label) => `${label}: ${collection.features.filter((f) => f.properties.transition === label).length}`)
       .join('; ') + '.';
+    const shareBody = document.querySelector('#share-table-body');
+    if (shareBody) renderBurdenShares(shareBody, collection.features);
     populateTable(collection);
     const byGeoid = new Map(collection.features.map((f) => [f.properties.tract_geoid, f]));
     initializeAddressSearch(collection, (geoid) => {
