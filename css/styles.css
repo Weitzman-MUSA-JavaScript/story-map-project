@@ -260,7 +260,9 @@ body {
 
 main > h1 {
   color: #394053;
+  background-color: #394053;
   font-size: 0.75rem;
+  margin: 0;
 }
 
 #header h1 {
