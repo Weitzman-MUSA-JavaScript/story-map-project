@@ -6,10 +6,7 @@
 
   <title>Firearm violence across space and time in Philadelphia, PA, 2015-2025</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/index.css?v=20261021-map-reset">
+  <link rel="stylesheet" href="css/index.css?v=20261214-uneven-decline">
 </head>
 <body>
   <a class="skip-link" href="#citywide">Skip to the narrative</a>
@@ -18,8 +15,8 @@
     <header class="story-intro">
       <h1>Firearm violence across space and time in Philadelphia, PA, 2015-2025</h1>
       <p class="byline">Jamie Song, MPH for MUSA 6110, Fall 2026 | Professor Mjumbe Poe</p>
-      <p>In the modern era, firearm violence in Philadelphia has been a persistent burden on public health and safety. In the past several years, the city experienced a sharp pandemic-era increase in firearm-related injuries, followed by a decline to historically low rates, a trend that continues through the present day (2026).</p>
-      <p>What remain unclear are how this citywide trend has manifested across different parts of the city, and whether some benefited more from the decline. In this storymap project, we pose the question: how evenly has firearm injury burden declined across the census tracts of Philadelphia?</p>
+      <p>In the modern era, firearm violence in Philadelphia has been a persistent burden on public health and safety. In the past several years, the city experienced a sharp pandemic-era increase in firearm-related injuries, followed by a substantial decline through 2025.</p>
+      <p>What remains unclear is how this citywide trend has manifested across different parts of the city, and whether some benefited more from the decline. In this storymap project, we pose the question: how evenly has firearm injury burden declined across the census tracts of Philadelphia?</p>
       <p>To navigate this site, scroll through the sections below to see how firearm injury rates have changed across space and time in Philadelphia.</p>
       <nav class="chapter-nav" aria-label="Chapters"><a href="#citywide">Citywide trend</a> <a href="#orientation">Philadelphia</a> <a href="#peak">Peak</a> <a href="#recent">Recent decline</a> <a href="#transitions">Transitions</a></nav>
       <p id="load-status" role="status"><i>Loading exports…</i></p>
@@ -49,7 +46,7 @@
     <section class="slide-section" aria-label="Shooting burden narrative">
       <article class="slide" id="citywide" tabindex="-1">
         <h2>The citywide trend</h2>
-        <p>Prior to the COVID-19 pandemic, firearm injuries in Philadelphia already represented a grave public health concern, with efforts to curb violence only met by steadily increasing shooting rates. Then, they surged in the wake of the 2020 lockdown, and dropped dramatically after 2022. In 2026, the city is on track to maintain its downward trend, reaching lows not seen since before firearm violence became a widespread public health issue.</p>
+        <p>Prior to the COVID-19 pandemic, firearm injuries in Philadelphia already represented a grave public health concern, with more than 1,200 people shot each year from 2015 to 2019. Then, annual injuries surged in 2020 and stayed above 2,200 each year through 2022, before dropping sharply to 940 in 2025, the lowest count in this period.</p>
         <p><i>Note: Counts include both fatal and nonfatal injuries.</i></p>
         <details>
           <summary>View table of annual injury counts</summary>
@@ -70,24 +67,40 @@
       </article>
       <article class="slide" id="peak" tabindex="-1">
         <h2>2020–2022: peak period</h2>
-        <p>This map shows how firearm violence varied across the city during the post-pandemic years. Darker colors show higher annual firearm rates. Injury burden is most concentrated in areas of North Philadelphia, particularly in Kensington and along the Amtrak corridor, as well as West and Southwest Philadelphia.</p>
-        <p><i>Gray tracts indicate that the rate is unavailable, not that no shootings occurred. Certain tracts, such as parks, are excluded because their small populations make their rates unreliable.</i></p>
+        <p>This map shows how firearm violence varied across the city during the 2020–2022 peak period. Darker colors show higher annual firearm rates. Injury burden is most concentrated in areas of North Philadelphia, particularly in Kensington and along the Amtrak corridor, as well as West and Southwest Philadelphia.</p>
+        <p><i>Gray tracts indicate that the rate is unavailable, not that no shootings occurred. These 21 tracts are Census special-use areas, such as large parks and the airport, where a rate based on residential population would not be meaningful. Their recorded counts remain in the tract table.</i></p>
         <p><i>Scroll down to compare the next period using the same color bins.</i></p>
       </article>
 
       <article class="slide" id="recent" tabindex="-1">
         <h2>2023–2025: the recent decline</h2>
-        <p>This map displays rates from more recent years. We can see that the colors across tracts have lightened, which is consistent with the overall decline in firearm violence, and the widespread concentration of injuries across North, West, and Southwest Philadelphia appear to become more sparse. However, many of the previously elevated tracts still show high rates.</p>
+        <p>This map displays rates from more recent years. We can see that the colors across tracts have lightened, which is consistent with the overall decline in firearm violence, and the widespread concentration of injuries across North, West, and Southwest Philadelphia appears to become more sparse. However, many of the previously elevated tracts still show high rates.</p>
         <p><i>Note: both periods use a fixed 2020–2024 ACS population denominator, which is good for consistent comparisons but does not capture population change over time.</i></p>
       </article>
 
       <article class="slide" id="transitions" tabindex="-1">
         <h2>Where elevated burden persisted</h2>
-        <p>For this map, we wanted to see which tracts had high firearm violence in 2020-2022 and/or in 2023-2025, and we wanted to make the comparison meaningful and based on prior data. So, we compared each tract in each time period against one historical benchmark: the 75th percentile of the pre-pandemic 2015–2019 annual rates, approximately <span id="benchmark">13.52</span> events per 10,000 population per year. Then, we categorized each tract based on whether it fell above or below this benchmark in each time period.</p>
-        <p>"Persistently elevated" tracts are those that remained above the benchmark in both time periods. "Previously elevated" tracts were above the benchmark in the earlier period but are now below it. "Newly elevated" tracts are those that are now above the benchmark but were not in the earlier period. "Consistently below" tracts are those that have remained below the benchmark in both periods. The number of tracts in each category will appear next.</p>
+        <p>For this map, we wanted to see which tracts had high firearm violence in 2020-2022 and/or in 2023-2025, and we wanted to make the comparison meaningful and based on prior data. So, we compared each tract in each time period against one historical benchmark: the 75th percentile of the pre-pandemic 2015–2019 annual rates, approximately <span id="benchmark">13.52</span> firearm injuries per 10,000 residents per year. Then, we categorized each tract based on whether its rate was at or above, or below, this benchmark in each time period.</p>
+        <p>"Persistently elevated" tracts are those that remained at or above the benchmark in both time periods. "Previously elevated" tracts were at or above the benchmark in the earlier period but are now below it. "Newly elevated" tracts are those that are now at or above the benchmark but were not in the earlier period. "Consistently below" tracts are those that have remained below the benchmark in both periods. The number of tracts in each category will appear next.</p>
         <p id="transition-counts">Transition counts will appear after the data load.</p>
-        <p>As we can see, many tracts were previously elevated but have dropped below the benchmark, yet many also remained elevated, which is consistent with the visual patterns from the last two maps. What remains to be understood is the underlying differences between these groups, and how they compare in terms of their demographics, risk factors, and community needs.</p>
+        <p>As we can see, many tracts were previously elevated but have dropped below the benchmark, yet many also remained elevated, which is consistent with the visual patterns from the last two maps. What remains to be understood is the underlying differences between these groups, and how they compare in terms of their demographics, social conditions, and community needs.</p>
+
         <p><i>Please note that “previously elevated” means below this benchmark in the recent period, not that violence disappeared. Also, with a fixed benchmark across both periods and widespread declines, we do not expect many newly elevated tracts.</i></p>
+
+        <h3>An uneven decline</h3>
+        <p>The decline did not reach all tracts equally. The 71 persistently elevated tracts are home to about 17% of Philadelphians, but they accounted for 51% of mapped firearm injuries in 2020–2022 and 53% in 2023–2025. Injuries in these tracts fell by about 45%, compared with 60% in previously elevated tracts and 30% in consistently below tracts. As a result, a slightly larger share of the city's firearm injury burden is now concentrated in the same places.</p>
+        <div class="table-scroll share-table" tabindex="0" role="region" aria-labelledby="share-caption">
+          <table class="share-grid">
+            <caption id="share-caption">Share of residents and of mapped firearm injuries by tract group (number of tracts)</caption>
+            <thead><tr><th scope="col">Group</th><th scope="col">Residents</th><th scope="col">Injuries, 2020–2022</th><th scope="col">Injuries, 2023–2025</th></tr></thead>
+            <tbody id="share-table-body"></tbody>
+          </table>
+        </div>
+        <p class="eyebrow">Unavailable special-use tracts hold under 1% of residents and about 1–2% of injuries, so the rows do not add to 100%.</p>
+
+        <h3>What this means</h3>
+        <p>Philadelphia's citywide decline in firearm violence is real, and many tracts with high rates during the peak are now below the historical benchmark. But the citywide trend hides how uneven that decline was: the places that carried the most burden before still account for about half of it now. This story describes where injuries occurred, not why they occurred, and it does not measure any individual's risk. The next question is how social conditions and community needs differ between these groups of tracts. You can explore that in the companion <a href="https://frogzorz.github.io/dashboard-project/">Philadelphia firearm violence dashboard</a>.</p>
+        
 
         <p id="address-purpose">Search a Philadelphia address to find its Census tract and compare its injury rates and elevated-burden category.</p>
         <form id="address-form" class="address-form" aria-describedby="address-purpose address-help address-privacy">
@@ -112,15 +125,15 @@
 
         <details>
           <summary>Methods, sources, and aggregate data</summary>
-          <p>2020 Census tracts; pooled three-year counts divided by fixed 2020 population × 3, multiplied by 10,000. Officer-involved shootings were excluded. Event location =/= residence. Zero or missing populations produce unavailable rates, as well as special-use exclusions.</p> <!-- probably will have to change to ACS 5 yr estimates for each year before public release -->
-          <p>Sources: <a href="https://opendataphilly.org/datasets/shooting-victims/">Philadelphia shooting-victim data</a> (extract <span id="extraction-date">2026-05-21</span>); US Census Bureau 2020 geography and 2020–2024 ACS five-year total population</p>
+          <p>Rates use 2020 Census tracts. For each period, the pooled three-year count of fatal and nonfatal shooting victims is divided by three years and by the tract’s 2020–2024 American Community Survey five-year population estimate, then multiplied by 10,000. The same population estimate is used for both periods. Officer-involved shootings are excluded. Rates describe where shootings occurred, not where victims live. Rates are unavailable for Census special-use tracts.</p>
+          <p>Sources: <a href="https://opendataphilly.org/datasets/shooting-victims/">Philadelphia shooting-victim data</a> (extract <span id="extraction-date">2026-05-21</span>); US Census Bureau 2020 tract boundaries and <a href="https://www.census.gov/programs-surveys/acs/data.html">2020–2024 ACS five-year total population</a></p>
           <p><a href="data/project1_tracts.geojson" download>Download tract GeoJSON</a> · <a href="data/metadata.json" download>Full metadata</a> · <a href="data/city_year.json" download>Citywide annual counts</a></p>
         </details>
         <details id="tract-table-section">
           <summary>Read tract values without using the map</summary>
           <div id="tract-data" class="table-scroll" tabindex="0" role="region" aria-label="Tract data: counts, rates, population and cautions">
             <table>
-              <caption>Events per 10,000 resident population per year; officer-involved shootings excluded</caption>
+              <caption>Firearm injury rates per 10,000 residents per year; officer-involved shootings excluded</caption>
               <thead><tr><th scope="col">Tract (GEOID)</th><th scope="col">Fixed ACS 2020–2024 population</th><th scope="col">2020–2022 count</th><th scope="col">2020–2022 rate</th><th scope="col">2023–2025 count</th><th scope="col">2023–2025 rate</th><th scope="col">Transition</th><th scope="col">Notes and cautions</th></tr></thead>
               <tbody id="tract-table-body"></tbody>
             </table>
@@ -131,6 +144,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/index.js?v=20261021-map-reset" type="module"></script>
+  <script src="js/index.js?v=20261214-uneven-decline" type="module"></script>
 </body>
 </html>
