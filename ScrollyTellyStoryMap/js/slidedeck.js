@@ -60,23 +60,27 @@ class SlideDeck {
    * @return {object} The FeatureCollection as loaded from the data file
    */
   async getSlideFeatureCollection(slide) {
-    if (slide.id === "second-slide" || slide.id === "title-slide" || slide.id === "third-slide")
-    {
-      const resp = await fetch(`data/second-slide.geojson`);
-      const data = await resp.json();
-      return data;
-    }
-    if (slide.id === "fourth-slide") {
-      const resp = await fetch(`data/fourth-slide.geojson`);
-      const data = await resp.json();
-      return data;
-    }
-    else {
-      const resp = await fetch(`data/DemWards.geojson`);
-      const data = await resp.json();
-      return data;
-    }
+  if (slide.id === "second-slide" || slide.id === "title-slide" || slide.id === "third-slide") {
+    const resp = await fetch(`data/second-slide.geojson`);
+    const data = await resp.json();
+    return data;
   }
+  if (slide.id === "fourth-slide") {
+    const resp = await fetch(`data/fourth-slide.geojson`);
+    const data = await resp.json();
+    return data;
+  }
+  if (slide.id === "seventh-slide" || slide.id === "eighth-slide" || slide.id === "ninth-slide") {
+    const resp = await fetch(`data/Divisions.geojson`);
+    const data = await resp.json();
+    return data;
+  }
+  else {
+    const resp = await fetch(`data/DemWards.geojson`);
+    const data = await resp.json();
+    return data;
+  }
+}
 
   /**
    * ### hideAllSlides

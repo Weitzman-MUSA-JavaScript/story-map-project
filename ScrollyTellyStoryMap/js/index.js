@@ -115,8 +115,84 @@ const slideOptions = {
       });
     },
   },
+  'seventh-slide': {
+    style: (feature) => {
+      const seats = feature.properties.filled_seats;
 
+      let fillColor = '#777777';
+
+      if (seats === 0) {
+        fillColor = '#D73027';
+      } else if (seats === 1) {
+        fillColor = '#FEC44F';
+      } else if (seats === 2) {
+        fillColor = '#1A9850';
+        }
+
+        return {
+          color: 'black',
+          weight: 0.5,
+          fillColor: fillColor,
+          fillOpacity: 0.8,
+        };
+      },
+      onEachFeature: (feature, layer) => {
+        const p = feature.properties;
+
+        layer.bindTooltip(
+          `<b>Ward ${p.ward}, Division ${p.division}</b><br>
+          ${p.committeeperson_1}<br>
+          ${p.committeeperson_2}<br>
+          Seats filled: ${p.filled_seats}/2`,
+          {
+            direction: 'top',
+            offset: [0, -8],
+            sticky: false,
+            className: 'map-tooltip'
+          }
+        );
+      },
+    },
+  'eighth-slide': {
+    style: (feature) => {
+      const seats = feature.properties.filled_seats;
+
+      let fillColor = '#777777';
+
+      if (seats === 0) {
+        fillColor = '#D73027';
+      } else if (seats === 1) {
+        fillColor = '#FEC44F';
+      } else if (seats === 2) {
+        fillColor = '#1A9850';
+        }
+
+        return {
+          color: 'black',
+          weight: 0.5,
+          fillColor: fillColor,
+          fillOpacity: 0.8,
+        };
+      },
+      onEachFeature: (feature, layer) => {
+        const p = feature.properties;
+
+        layer.bindTooltip(
+          `<b>Ward ${p.ward}, Division ${p.division}</b><br>
+          ${p.committeeperson_1}<br>
+          ${p.committeeperson_2}<br>
+          Seats filled: ${p.filled_seats}/2`,
+          {
+            direction: 'top',
+            offset: [0, -8],
+            sticky: false,
+            className: 'map-tooltip'
+          }
+        );
+      },
+    },
   
+ 
 };
 
 // ## The SlideDeck object
