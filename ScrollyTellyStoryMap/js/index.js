@@ -80,7 +80,43 @@ const slideOptions = {
       }
       );
     },
-},
+  },
+  'fifth-slide': {
+    style: (feature) => {
+      const ward = feature.properties.ward_num;
+
+      let fillColor = '#777777';
+      let fillOpacity = 0.15;
+
+      if (ward === '39') {
+        fillColor = '#E69F00';
+        fillOpacity = 0.8;
+      } else if (ward === '40') {
+        fillColor = '#56B4E9';
+        fillOpacity = 0.8;
+      } else if (ward === '66') {
+        fillColor = '#CC79A7';
+        fillOpacity = 0.8;
+      }
+
+      return {
+        color: 'black',
+        weight: 1,
+        fillColor: fillColor,
+        fillOpacity: fillOpacity,
+      };
+    },
+    onEachFeature: (feature, layer) => {
+      layer.bindTooltip(feature.properties.DemWard, {
+        direction: 'top',
+        offset: [0, -8],
+        sticky: false,
+        className: 'map-tooltip'
+      });
+    },
+  },
+
+  
 };
 
 // ## The SlideDeck object

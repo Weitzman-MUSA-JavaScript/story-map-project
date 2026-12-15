@@ -99,7 +99,27 @@ class SlideDeck {
    * @param {HTMLElement} slide The slide's HTML element
    */
   async syncMapToSlide(slide) {
-    const collection = await this.getSlideFeatureCollection(slide);
+  const mapElement = this.map.getContainer();
+  const imageElement = document.querySelector('#slide-image');
+
+  if (slide.dataset.image) {
+    this.map.stop();
+    mapElement.hidden = true;
+    imageElement.src = slide.dataset.image;
+    imageElement.alt = slide.dataset.imageAlt || '';
+    imageElement.hidden = false;
+    return;
+  }
+
+  imageElement.hidden = true;
+  mapElement.hidden = false;
+  this.map.invalidateSize();
+
+  const collection = await this.getSlideFeatureCollection(slide);
+
+  if (slide !== this.slides[this.currentSlideIndex]) {
+    return;
+  }
     const options = this.slideOptions[slide.id];
     const layer = this.updateDataLayer(collection, options);
 
@@ -184,11 +204,12 @@ class SlideDeck {
    * of loading quickly.
    */
   preloadFeatureCollections() {
-    for (const slide of this.slides) {
+  for (const slide of this.slides) {
+    if (!slide.dataset.image) {
       this.getSlideFeatureCollection(slide);
     }
   }
-
+}
   /**
    * Calculate the current slide index based on the current scroll position.
    */

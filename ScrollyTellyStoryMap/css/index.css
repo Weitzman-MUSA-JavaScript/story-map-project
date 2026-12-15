@@ -82,3 +82,10 @@ body {
 .slide-nav-select {
   min-width: 0;
 }
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
