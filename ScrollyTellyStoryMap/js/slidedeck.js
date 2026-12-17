@@ -18,6 +18,7 @@ class SlideDeck {
 
     this.dataLayer = L.layerGroup().addTo(map);
     this.currentSlideIndex = 0;
+    this.featureCollections = new Map();
   }
 
   /**
@@ -60,27 +61,26 @@ class SlideDeck {
    * @return {object} The FeatureCollection as loaded from the data file
    */
   async getSlideFeatureCollection(slide) {
-  if (slide.id === "second-slide" || slide.id === "title-slide" || slide.id === "third-slide") {
-    const resp = await fetch(`data/second-slide.geojson`);
-    const data = await resp.json();
-    return data;
+    let path = 'data/DemWards.geojson';
+    if (['title-slide', 'second-slide', 'third-slide'].includes(slide.id)) {
+      path = 'data/second-slide.geojson';
+    } else if (slide.id === 'fourth-slide') {
+      path = 'data/fourth-slide.geojson';
+    } else if (['seventh-slide', 'eighth-slide'].includes(slide.id)) {
+      path = 'data/Divisions.geojson';
+    }
+    if (!this.featureCollections.has(path)) {
+      const request = fetch(path).then((response) => {
+        if (!response.ok) throw new Error(`Could not load ${path}`);
+        return response.json();
+      }).catch((error) => {
+        this.featureCollections.delete(path);
+        throw error;
+      });
+      this.featureCollections.set(path, request);
+    }
+    return this.featureCollections.get(path);
   }
-  if (slide.id === "fourth-slide") {
-    const resp = await fetch(`data/fourth-slide.geojson`);
-    const data = await resp.json();
-    return data;
-  }
-  if (slide.id === "seventh-slide" || slide.id === "eighth-slide") {
-    const resp = await fetch(`data/Divisions.geojson`);
-    const data = await resp.json();
-    return data;
-  }
-  else {
-    const resp = await fetch(`data/DemWards.geojson`);
-    const data = await resp.json();
-    return data;
-  }
-}
 
   /**
    * ### hideAllSlides
@@ -103,27 +103,34 @@ class SlideDeck {
    * @param {HTMLElement} slide The slide's HTML element
    */
   async syncMapToSlide(slide) {
-  const mapElement = this.map.getContainer();
-  const imageElement = document.querySelector('#slide-image');
+    const mapElement = this.map.getContainer();
+    const imageElement = document.querySelector('#slide-image');
 
-  if (slide.dataset.image) {
+    if (slide.dataset.image) {
+      this.map.stop();
+      mapElement.hidden = true;
+      imageElement.src = slide.dataset.image;
+      imageElement.alt = slide.dataset.imageAlt || '';
+      imageElement.hidden = false;
+      return;
+    }
+
+    imageElement.hidden = true;
+    mapElement.hidden = false;
     this.map.stop();
-    mapElement.hidden = true;
-    imageElement.src = slide.dataset.image;
-    imageElement.alt = slide.dataset.imageAlt || '';
-    imageElement.hidden = false;
-    return;
-  }
+    this.map.invalidateSize();
 
-  imageElement.hidden = true;
-  mapElement.hidden = false;
-  this.map.invalidateSize();
+    let collection;
+    try {
+      collection = await this.getSlideFeatureCollection(slide);
+    } catch (error) {
+      console.error(error);
+      return;
+    }
 
-  const collection = await this.getSlideFeatureCollection(slide);
-
-  if (slide !== this.slides[this.currentSlideIndex]) {
-    return;
-  }
+    if (slide !== this.slides[this.currentSlideIndex]) {
+      return;
+    }
     const options = this.slideOptions[slide.id];
     const layer = this.updateDataLayer(collection, options);
 
@@ -155,43 +162,33 @@ class SlideDeck {
       this.map.removeEventListener('moveend', handleFlyEnd);
     };
 
-        this.map.addEventListener('moveend', handleFlyEnd);
+    this.map.once('moveend', handleFlyEnd);
 
-    if (options && options.featuredWards) {
+    let bounds = collection.bbox ? boundsFromBbox(collection.bbox) : layer.getBounds();
+    if (options?.featuredWards) {
       const featuredBounds = L.latLngBounds([]);
-
       layer.eachLayer((wardLayer) => {
         const ward = wardLayer.feature.properties.DemWard;
-
         if (options.featuredWards.includes(ward)) {
           featuredBounds.extend(wardLayer.getBounds());
         }
       });
-
-      if (featuredBounds.isValid()) {
-        const slideWidth = slide.getBoundingClientRect().width;
-        const mapWidth = this.map.getSize().x;
-
-        const rightPadding = Math.min(
-          slideWidth + 48,
-          mapWidth * 0.45
-        );
-
-        this.map.flyToBounds(featuredBounds, {
-          paddingTopLeft: [40, 40],
-          paddingBottomRight: [rightPadding, 40],
-          maxZoom: 13,
-          duration: 1.5,
-        });
-
-        return;
-      }
+      if (featuredBounds.isValid()) bounds = featuredBounds;
     }
 
-    if (collection.bbox) {
-      this.map.flyToBounds(boundsFromBbox(collection.bbox));
+    // Text sits beside the map on desktop and below it on narrow screens.
+    const isMobile = window.matchMedia('(max-width: 48rem)').matches;
+    const mapWidth = this.map.getSize().x;
+    const rightPadding = isMobile ? 16 : Math.min(slide.getBoundingClientRect().width + 48, mapWidth * 0.45);
+    const fitOptions = {
+      paddingTopLeft: isMobile ? [16, 16] : [40, 40],
+      paddingBottomRight: isMobile ? [16, 28] : [rightPadding, 40],
+      maxZoom: 13,
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.map.fitBounds(bounds, { ...fitOptions, animate: false });
     } else {
-      this.map.flyToBounds(layer.getBounds());
+      this.map.flyToBounds(bounds, { ...fitOptions, duration: 1.5 });
     }
   }
 
@@ -240,12 +237,13 @@ class SlideDeck {
    * of loading quickly.
    */
   preloadFeatureCollections() {
-  for (const slide of this.slides) {
-    if (!slide.dataset.image) {
-      this.getSlideFeatureCollection(slide);
+    for (const slide of this.slides) {
+      if (!slide.dataset.image) {
+        this.getSlideFeatureCollection(slide).catch(() => {});
+      }
     }
   }
-}
+
   /**
    * Calculate the current slide index based on the current scroll position.
    */

@@ -89,3 +89,98 @@ body {
   object-fit: contain;
   object-position: center;
 }
+
+.skip-link {
+  position: fixed;
+  z-index: 2000;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem;
+  color: #000;
+  background: #fff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+
+.map:focus-visible {
+  outline-offset: -4px;
+}
+
+.map-data summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 0.5rem;
+}
+
+.map-data label {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.map-data input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #555;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+.map-data ul {
+  padding-left: 1.5rem;
+}
+
+.map-data li {
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.map-data button {
+  padding: 0.5rem;
+  font: inherit;
+  color: #000;
+  background: #fff;
+  border: 1px solid #555;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+@media (width <= 48rem) {
+  html {
+    scroll-padding-top: calc(44vh + 1rem);
+  }
+
+  .map-container {
+    height: 44vh;
+    z-index: 101;
+  }
+
+  .slide-section {
+    margin-top: 0;
+  }
+
+  .slide {
+    box-sizing: border-box;
+    width: auto;
+    margin: 0 0.75rem 48vh;
+    overflow-wrap: anywhere;
+  }
+
+  .slide:last-child {
+    margin-bottom: 4vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+}

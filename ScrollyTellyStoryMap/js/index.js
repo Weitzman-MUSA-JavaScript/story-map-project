@@ -1,4 +1,5 @@
 import { SlideDeck } from './slidedeck.js';
+import { addMapData } from './map-data.js';
 
 const map = L.map('map', { scrollWheelZoom: false }).setView([41.2033, -77.1945], 7);
 
@@ -57,8 +58,8 @@ function highlightWards(featuredWards = null) {
           direction: 'top',
           offset: [0, -8],
           sticky: false,
-          className: 'map-tooltip'
-        }
+          className: 'map-tooltip',
+        },
       );
     },
   };
@@ -87,8 +88,8 @@ const slideOptions = {
         direction: 'top',
         offset: [0, -8],
         sticky: false,
-        className: 'map-tooltip'
-      }
+        className: 'map-tooltip',
+      },
       );
     },
   },
@@ -106,8 +107,8 @@ const slideOptions = {
         direction: 'top',
         offset: [0, -8],
         sticky: false,
-        className: 'map-tooltip'
-      }
+        className: 'map-tooltip',
+      },
       );
     },
   },
@@ -124,8 +125,8 @@ const slideOptions = {
         direction: 'top',
         offset: [0, -8],
         sticky: false,
-        className: 'map-tooltip'
-      }
+        className: 'map-tooltip',
+      },
       );
     },
   },
@@ -159,7 +160,7 @@ const slideOptions = {
         direction: 'top',
         offset: [0, -8],
         sticky: false,
-        className: 'map-tooltip'
+        className: 'map-tooltip',
       });
     },
   },
@@ -175,32 +176,32 @@ const slideOptions = {
         fillColor = '#FEC44F';
       } else if (seats === 2) {
         fillColor = '#1A9850';
-        }
+      }
 
-        return {
-          color: 'black',
-          weight: 0.5,
-          fillColor: fillColor,
-          fillOpacity: 0.8,
-        };
-      },
-      onEachFeature: (feature, layer) => {
-        const p = feature.properties;
+      return {
+        color: 'black',
+        weight: 0.5,
+        fillColor: fillColor,
+        fillOpacity: 0.8,
+      };
+    },
+    onEachFeature: (feature, layer) => {
+      const p = feature.properties;
 
-        layer.bindTooltip(
-          `<b>Ward ${p.ward}, Division ${p.division}</b><br>
+      layer.bindTooltip(
+        `<b>Ward ${p.ward}, Division ${p.division}</b><br>
           ${p.committeeperson_1}<br>
           ${p.committeeperson_2}<br>
           Seats filled: ${p.filled_seats}/2`,
-          {
-            direction: 'top',
-            offset: [0, -8],
-            sticky: false,
-            className: 'map-tooltip'
-          }
-        );
-      },
+        {
+          direction: 'top',
+          offset: [0, -8],
+          sticky: false,
+          className: 'map-tooltip',
+        },
+      );
     },
+  },
   'eighth-slide': {
     style: (feature) => {
       const seats = feature.properties.filled_seats;
@@ -213,32 +214,32 @@ const slideOptions = {
         fillColor = '#FEC44F';
       } else if (seats === 2) {
         fillColor = '#1A9850';
-        }
+      }
 
-        return {
-          color: 'black',
-          weight: 0.5,
-          fillColor: fillColor,
-          fillOpacity: 0.8,
-        };
-      },
-      onEachFeature: (feature, layer) => {
-        const p = feature.properties;
+      return {
+        color: 'black',
+        weight: 0.5,
+        fillColor: fillColor,
+        fillOpacity: 0.8,
+      };
+    },
+    onEachFeature: (feature, layer) => {
+      const p = feature.properties;
 
-        layer.bindTooltip(
-          `<b>Ward ${p.ward}, Division ${p.division}</b><br>
+      layer.bindTooltip(
+        `<b>Ward ${p.ward}, Division ${p.division}</b><br>
           ${p.committeeperson_1}<br>
           ${p.committeeperson_2}<br>
           Seats filled: ${p.filled_seats}/2`,
-          {
-            direction: 'top',
-            offset: [0, -8],
-            sticky: false,
-            className: 'map-tooltip'
-          }
-        );
-      },
+        {
+          direction: 'top',
+          offset: [0, -8],
+          sticky: false,
+          className: 'map-tooltip',
+        },
+      );
     },
+  },
   'ninth-slide': highlightWards(),
 
   'tenth-slide': highlightWards(['5', '8', '9', '27']),
@@ -256,8 +257,10 @@ const slideOptions = {
 
 // ## The SlideDeck object
 const deck = new SlideDeck(container, slides, map, slideOptions);
+addMapData(slides, deck);
 
 document.addEventListener('scroll', () => deck.calcCurrentSlideIndex());
+window.addEventListener('resize', () => deck.syncMapToCurrentSlide());
 
 deck.preloadFeatureCollections();
 deck.syncMapToCurrentSlide();

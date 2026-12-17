@@ -12,13 +12,14 @@
   <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
+  <a class="skip-link" href="#title-slide">Skip map and read the story</a>
   <main>
     <div class="map-container">
-    <div class="map" id="map"></div>
-    <img id="slide-image" class="slide-image" alt="" hidden>
+      <div class="map" id="map" role="region" aria-label="Interactive story map"></div>
+      <img id="slide-image" class="slide-image" alt="" hidden>
     </div>
     <section class="slide-section">
-      <article class="slide" id="title-slide">
+      <article class="slide" id="title-slide" tabindex="-1">
         <h1>Open Wards: Explained</h1>
         <p>How do you feel about your Republican Party? How about your Democratic Party? Both could use some work, right? Wouldn't it be nice if we could elect the people who run the party, just like we elect governors, mayors, and other officials? Then the people could control the political agenda! </p>
         <p>In Pennsylvania, we actually do this! But the elections are so obscure that many don't know they get a say in how our parties choose their platform, endorse candidates, and get out the vote for elections.</p>
@@ -52,6 +53,7 @@
       </article>
 
       <article class="slide" id="sixth-slide"
+      data-image-alt="A man in a red polo shirt speaking into a microphone."
       data-image="https://www.inquirer.com/resizer/v2/TL7X2UOB4RH23LNXEXSINSUPO4.jpg?auth=e347eef67f801d34f227149bdd49c1a0564860339ea2a0fd6b4a83b3dd7e5b55&amp;width=700&amp;height=467&amp;smart=true">
         <h2>And What Do Those Wards Do?</h2>
         <p>In theory, Philadelphia's Democratic Party is a "bottom-up" organization. </p>
@@ -68,14 +70,14 @@
         <p>Knowledge is power. Turnout is low in primaries because people can't see how their vote affects the big picture. In May 2026, only 22.3% of registered voters cast a ballot.</p>
         <p>Committee Person vacancy rates are high. Only 75% of Committee Person seats are filled. 16% of ward divisions have no Committee Person at all.</p>
         <p>
-          <span style="color: #D73027;">&#9632;</span>
+          <span style="color: #D73027;" aria-hidden="true">&#9632;</span>
           Neither seat filled<br>
-          <span style="color: #FEC44F;">&#9632;</span>
+          <span style="color: #FEC44F;" aria-hidden="true">&#9632;</span>
           One seat filled<br>
-          <span style="color: #1A9850;">&#9632;</span>
+          <span style="color: #1A9850;" aria-hidden="true">&#9632;</span>
           Both seats filled
         </p>
-        <p>Hover over a division to see its Committee Persons.</p>
+        <p>Hover over or tap a division to see its Committee Persons, or use the map data below.</p>
       </article>
 
       <article class="slide" id="eighth-slide">
@@ -92,12 +94,12 @@
         <p>This dynamic makes open wards more likely to break with the City Committee's endorsements.</p>
         <p>Currently, 16 of Philadelphia's 69 Democratic wards are open wards.</p>
         <p>
-          <span style="color: #009E73;">&#9632;</span>
+          <span style="color: #009E73;" aria-hidden="true">&#9632;</span>
           Open Ward<br>
-          <span style="color: #777777;">&#9632;</span>
+          <span style="color: #777777;" aria-hidden="true">&#9632;</span>
           Closed Ward
         </p>
-        <p>Hover over a ward to see its status and, if open, when it opened.</p>
+        <p>Hover over or tap a ward to see its status and, if open, when it opened, or use the map data below.</p>
       </article>
 
       <article class="slide" id="tenth-slide">
@@ -136,12 +138,13 @@
         <h2>Open Wards Today</h2>
         <p>Today, 16 of Philadelphia's 69 Democratic wards are open wards. Their influence is small but growing. Some observers speculated that Bob Brady might finally step down following the 2026 election after four decades of running the party. While he insisted on staying on for another term, the establishment acknowledged this growing progressive influence by handing Lauren Rinaldi, a DSA member and Ward 18 Leader, the party's third-ranking position.</p>
         <p>
-          <span style="color: #009E73;">&#9632;</span>
+          <span style="color: #009E73;" aria-hidden="true">&#9632;</span>
           Open Ward<br>
-          <span style="color: #777777;">&#9632;</span>
+          <span style="color: #777777;" aria-hidden="true">&#9632;</span>
           Closed Ward
         </p>
-        <p>Hover over a ward to see whether it is open or closed and, if open, when it opened.</p>
+        <p>Hover over or tap a ward to see whether it is open or closed and, if open, when it opened, or use the map data below.</p>
+        <p><a href="https://github.com/oamartin-upenn/story-map-project/blob/main/README.md">Sources and data citations</a></p>
       </article>
     </section>
   </main>
