@@ -238,7 +238,7 @@ const slideOptions = {
         );
       },
     },
-    'ninth-slide': {
+      'ninth-slide': {
     style: (feature) => {
       const isOpen = feature.properties.Open === 'Yes';
 
@@ -264,6 +264,8 @@ const slideOptions = {
         }
       );
     },
+  },
+
   'tenth-slide': highlightWards(['5', '8', '9', '27']),
 
   'eleventh-slide': highlightWards(['30']),
@@ -273,8 +275,6 @@ const slideOptions = {
   'thirteenth-slide': highlightWards(['15', '18', '24', '39A']),
 
   'fourteenth-slide': highlightWards(['25', '31', '46', '60']),
-  },
- 
 };
 
 // ## The SlideDeck object
