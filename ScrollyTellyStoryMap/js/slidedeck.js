@@ -155,7 +155,39 @@ class SlideDeck {
       this.map.removeEventListener('moveend', handleFlyEnd);
     };
 
-    this.map.addEventListener('moveend', handleFlyEnd);
+        this.map.addEventListener('moveend', handleFlyEnd);
+
+    if (options && options.featuredWards) {
+      const featuredBounds = L.latLngBounds([]);
+
+      layer.eachLayer((wardLayer) => {
+        const ward = wardLayer.feature.properties.DemWard;
+
+        if (options.featuredWards.includes(ward)) {
+          featuredBounds.extend(wardLayer.getBounds());
+        }
+      });
+
+      if (featuredBounds.isValid()) {
+        const slideWidth = slide.getBoundingClientRect().width;
+        const mapWidth = this.map.getSize().x;
+
+        const rightPadding = Math.min(
+          slideWidth + 48,
+          mapWidth * 0.45
+        );
+
+        this.map.flyToBounds(featuredBounds, {
+          paddingTopLeft: [40, 40],
+          paddingBottomRight: [rightPadding, 40],
+          maxZoom: 13,
+          duration: 1.5,
+        });
+
+        return;
+      }
+    }
+
     if (collection.bbox) {
       this.map.flyToBounds(boundsFromBbox(collection.bbox));
     } else {

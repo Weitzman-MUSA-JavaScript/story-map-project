@@ -13,6 +13,53 @@ baseTileLayer.addTo(map);
 const container = document.querySelector('.slide-section');
 const slides = document.querySelectorAll('.slide');
 
+function highlightWards(featuredWards) {
+  return {
+    featuredWards: featuredWards,
+
+    style: (feature) => {
+      const p = feature.properties;
+      const isOpen = p.Open === 'Yes';
+      const isFeatured = featuredWards.includes(p.DemWard);
+
+      let fillColor = '#777777';
+      let fillOpacity = 0.25;
+
+      if (isOpen) {
+        fillColor = '#009E73';
+        fillOpacity = 0.35;
+      }
+
+      if (isFeatured && isOpen) {
+        fillOpacity = 0.9;
+      }
+
+      return {
+        color: 'black',
+        weight: isFeatured && isOpen ? 2 : 1,
+        fillColor: fillColor,
+        fillOpacity: fillOpacity,
+      };
+    },
+
+    onEachFeature: (feature, layer) => {
+      const p = feature.properties;
+      const status = p.Open === 'Yes' ? 'Open' : 'Closed';
+
+      layer.bindTooltip(
+        `<b>Ward ${p.DemWard}</b><br>
+        Status: ${status}`,
+        {
+          direction: 'top',
+          offset: [0, -8],
+          sticky: false,
+          className: 'map-tooltip'
+        }
+      );
+    },
+  };
+}
+
 const slideOptions = {
   'title-slide': {
     style: (feature) => {
@@ -217,6 +264,15 @@ const slideOptions = {
         }
       );
     },
+  'tenth-slide': highlightWards(['5', '8', '9', '27']),
+
+  'eleventh-slide': highlightWards(['30']),
+
+  'twelfth-slide': highlightWards(['1', '2', '18', '48']),
+
+  'thirteenth-slide': highlightWards(['15', '18', '24', '39A']),
+
+  'fourteenth-slide': highlightWards(['25', '31', '46', '60']),
   },
  
 };
