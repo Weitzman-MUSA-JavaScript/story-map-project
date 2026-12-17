@@ -13,21 +13,21 @@ baseTileLayer.addTo(map);
 const container = document.querySelector('.slide-section');
 const slides = document.querySelectorAll('.slide');
 
-function highlightWards(featuredWards) {
+function highlightWards(featuredWards = null) {
   return {
     featuredWards: featuredWards,
 
     style: (feature) => {
       const p = feature.properties;
       const isOpen = p.Open === 'Yes';
-      const isFeatured = featuredWards.includes(p.DemWard);
+      const isFeatured = featuredWards !== null && featuredWards.includes(p.DemWard);
 
       let fillColor = '#777777';
       let fillOpacity = 0.25;
 
       if (isOpen) {
         fillColor = '#009E73';
-        fillOpacity = 0.35;
+        fillOpacity = featuredWards === null ? 0.8 : 0.35;
       }
 
       if (isFeatured && isOpen) {
@@ -44,11 +44,15 @@ function highlightWards(featuredWards) {
 
     onEachFeature: (feature, layer) => {
       const p = feature.properties;
-      const status = p.Open === 'Yes' ? 'Open' : 'Closed';
+      const isOpen = p.Open === 'Yes';
+      const status = isOpen ? 'Open' : 'Closed';
+      const yearOpened = isOpen && p.YearOpened
+        ? `<br>Opened: ${p.YearOpened}`
+        : '';
 
       layer.bindTooltip(
         `<b>Ward ${p.DemWard}</b><br>
-        Status: ${status}`,
+        Status: ${status}${yearOpened}`,
         {
           direction: 'top',
           offset: [0, -8],
@@ -68,9 +72,6 @@ const slideOptions = {
         fillColor: '#002A86',
         fillOpacity: 0.5,
       };
-    },
-    onEachFeature: (feature, layer) => {
-      layer.bindTooltip(feature.properties.label);
     },
   },
   'second-slide': {
@@ -238,33 +239,7 @@ const slideOptions = {
         );
       },
     },
-      'ninth-slide': {
-    style: (feature) => {
-      const isOpen = feature.properties.Open === 'Yes';
-
-      return {
-        color: 'black',
-        weight: 1,
-        fillColor: isOpen ? '#009E73' : '#777777',
-        fillOpacity: isOpen ? 0.8 : 0.25,
-      };
-    },
-    onEachFeature: (feature, layer) => {
-      const p = feature.properties;
-      const status = p.Open === 'Yes' ? 'Open' : 'Closed';
-
-      layer.bindTooltip(
-        `<b>Ward ${p.DemWard}</b><br>
-        Status: ${status}`,
-        {
-          direction: 'top',
-          offset: [0, -8],
-          sticky: false,
-          className: 'map-tooltip'
-        }
-      );
-    },
-  },
+  'ninth-slide': highlightWards(),
 
   'tenth-slide': highlightWards(['5', '8', '9', '27']),
 
@@ -275,6 +250,8 @@ const slideOptions = {
   'thirteenth-slide': highlightWards(['15', '18', '24', '39A']),
 
   'fourteenth-slide': highlightWards(['25', '31', '46', '60']),
+
+  'fifteenth-slide': highlightWards(),
 };
 
 // ## The SlideDeck object
