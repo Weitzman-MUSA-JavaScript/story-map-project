@@ -191,7 +191,33 @@ const slideOptions = {
         );
       },
     },
-  
+    'ninth-slide': {
+    style: (feature) => {
+      const isOpen = feature.properties.Open === 'Yes';
+
+      return {
+        color: 'black',
+        weight: 1,
+        fillColor: isOpen ? '#009E73' : '#777777',
+        fillOpacity: isOpen ? 0.8 : 0.25,
+      };
+    },
+    onEachFeature: (feature, layer) => {
+      const p = feature.properties;
+      const status = p.Open === 'Yes' ? 'Open' : 'Closed';
+
+      layer.bindTooltip(
+        `<b>Ward ${p.DemWard}</b><br>
+        Status: ${status}`,
+        {
+          direction: 'top',
+          offset: [0, -8],
+          sticky: false,
+          className: 'map-tooltip'
+        }
+      );
+    },
+  },
  
 };
 

@@ -70,7 +70,7 @@ class SlideDeck {
     const data = await resp.json();
     return data;
   }
-  if (slide.id === "seventh-slide" || slide.id === "eighth-slide" || slide.id === "ninth-slide") {
+  if (slide.id === "seventh-slide" || slide.id === "eighth-slide") {
     const resp = await fetch(`data/Divisions.geojson`);
     const data = await resp.json();
     return data;
