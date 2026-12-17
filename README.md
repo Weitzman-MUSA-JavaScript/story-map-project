@@ -1,7 +1,7 @@
 This storymap is an basic introduction for major wine in France, specifically designed for people with few knowledge in wine and beginners, aiming to let people know more about the charm of wine. 
 
 
-
+Link to the page: https://wenshaoting6-ui.github.io/story-map-project/
 
 Citation:
 
