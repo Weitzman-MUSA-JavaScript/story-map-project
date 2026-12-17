@@ -1,5 +1,4 @@
 import { SlideDeck } from './slidedeck.js';
-import { addMapData } from './map-data.js';
 
 const map = L.map('map', { scrollWheelZoom: false }).setView([41.2033, -77.1945], 7);
 
@@ -257,7 +256,6 @@ const slideOptions = {
 
 // ## The SlideDeck object
 const deck = new SlideDeck(container, slides, map, slideOptions);
-addMapData(slides, deck);
 
 document.addEventListener('scroll', () => deck.calcCurrentSlideIndex());
 window.addEventListener('resize', () => deck.syncMapToCurrentSlide());
