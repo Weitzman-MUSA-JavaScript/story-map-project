@@ -33,3 +33,5 @@ Triangle. “Inside Philadelphia’s Ward Reforms.” The Triangle, 2 Mar. 2026,
 Walsh, Sean Collins. “Bob Brady Has Chaired Philly’s Democratic Party Since 1986. Ward Leaders Just Gave Him Four More Years.” Inquirer.com, 16 June 2026, www.inquirer.com/politics/philadelphia/democratic-city-commitee-chair-bob-brady-reelected-20260615.html.
 
 Walsh, Sean Collins. “Philly Progressives Made Gains in Democratic Ward Elections. But Party Chair Bob Brady Remains Well-positioned for Reelection.” Inquirer.com, 9 June 2026, www.inquirer.com/politics/philadelphia/progressives-win-democratic-ward-leader-elections-20260609.html.
+
+- AI Policy: ChatGPT's GitHub extension was used to guide the development of this website.
