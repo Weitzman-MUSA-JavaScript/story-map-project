@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Open Wards: Explained</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#title-slide">Skip map and read the story</a>
+  <main>
+    <div class="map-container">
+      <div class="map" id="map" role="region" aria-label="Interactive story map"></div>
+      <img id="slide-image" class="slide-image" alt="" hidden>
+    </div>
+    <section class="slide-section">
+      <article class="slide" id="title-slide" tabindex="-1">
+        <h1>Open Wards: Explained</h1>
+        <p>How do you feel about your Republican Party? How about your Democratic Party? Both could use some work, right? Wouldn't it be nice if we could elect the people who run the party, just like we elect governors, mayors, and other officials? Then the people could control the political agenda! </p>
+        <p>In Pennsylvania, we actually do this! But the elections are so obscure that many don't know they get a say in how our parties choose their platform, endorse candidates, and get out the vote for elections.</p>
+      </article>
+
+      <article class="slide" id="second-slide">
+        <h2>The State Party Committees</h2>
+        <p>Every four years, voters in Pennsylvania elect representatives to their political party's State Committee. The most recent state committee election was in May 2026.</p>
+        <p>These representatives are called "State Committee Persons." They are apportioned according to internal party rules.</p>
+      </article>
+
+      <article class="slide" id="third-slide">
+        <h2>How the PA Democratic Party Apportions Its Committee Persons</h2>
+        <p>The PA Democratic Party allots Committee Persons to counties based on each county's number of registered Democrats compared to the statewide total. In 2026, each county received one Committee Person for about every 15,250 registered Democrats living there.</p>
+        <p>For example, Centre County had 41,367 registered Democrats in 2026, giving it three Committee Persons.</p>
+      </article>
+
+      <article class="slide" id="fourth-slide">
+        <h2>Dealing with Large Counties</h2>
+        <p>For counties with 20 or more Committee Persons, the Dems split the geography into state senate districts.</p>
+        <p>Allegheny, Montgomery, and Philadelphia counties are the only three large enough to split.</p>
+        <p>Each state senate district sends between one and nine Committee Persons to the State Committee, depending on how many registered Democrats reside there. </p>
+        <p>Philadelphia's Senate District 1 had 138,060 registered Democrats in 2026, giving it nine Committee Persons. Philadelphia's Senate District 5 only had 77,739 registered Democrats, giving it five Committee Persons.</p>
+      </article>
+
+      <article class="slide" id="fifth-slide">
+        <h2>How Do Wards Come into This?</h2>
+        <p>We tend to like local control in Philadelphia, often referred to by residents as a "City of Neighborhoods." Wards are how we divide our local Democratic Party, known as the "City Committee," into neighborhood-level units.</p>
+        <p>Philadelphia's GOP also follows the ward system, but we'll focus on the Democrats, since they are the city's dominant political party.</p>
+        <p>Philadelphia has 69 Democratic wards. Well, technically it has 66, but Wards 39, 40, and 66 are split into "A" and "B" sections, making 69 total wards in practice.</p>
+      </article>
+
+      <article class="slide" id="sixth-slide"
+      data-image-alt="A man in a red polo shirt speaking into a microphone."
+      data-image="https://www.inquirer.com/resizer/v2/TL7X2UOB4RH23LNXEXSINSUPO4.jpg?auth=e347eef67f801d34f227149bdd49c1a0564860339ea2a0fd6b4a83b3dd7e5b55&amp;width=700&amp;height=467&amp;smart=true">
+        <h2>And What Do Those Wards Do?</h2>
+        <p>In theory, Philadelphia's Democratic Party is a "bottom-up" organization. </p>
+        <p>On Election Day, you vote for two Committee Persons from your division. </p>
+        <p>After Election Day, the Committee Persons convene and elect a Ward Leader. </p>
+        <p>Then the Ward Leaders meet and elect a City Committee Chair.</p>
+        <p>Our current City Committee Chair, Bob Brady, has been in office since 1986.</p>
+        <small> Photo: Tom Gralish / Philadelphia Inquirer</small>
+      </article>
+
+      <article class="slide" id="seventh-slide">
+        <h2>How "Bottom-Up" Becomes "Top-Down"</h2>
+        <p>Party bosses exploit lack of engagement to maintain political control.</p>
+        <p>Knowledge is power. Turnout is low in primaries because people can't see how their vote affects the big picture. In May 2026, only 22.3% of registered voters cast a ballot.</p>
+        <p>Committee Person vacancy rates are high. Only 75% of Committee Person seats are filled. 16% of ward divisions have no Committee Person at all.</p>
+        <p>
+          <span style="color: #D73027;" aria-hidden="true">&#9632;</span>
+          Neither seat filled<br>
+          <span style="color: #FEC44F;" aria-hidden="true">&#9632;</span>
+          One seat filled<br>
+          <span style="color: #1A9850;" aria-hidden="true">&#9632;</span>
+          Both seats filled
+        </p>
+        <p>Hover over or tap a division to see its Committee Persons.</p>
+      </article>
+
+      <article class="slide" id="eighth-slide">
+        <h2>Why Ward Elections Matter</h2>
+        <p>Ward Leaders have a lot of influence over the political process.</p>
+        <p>They control the endorsement of candidates within their ward and get-out-the-vote efforts. Wards distribute official Democratic Party "sample" ballots with their chosen slate of endorsed candidates. These sample ballots are highly influential, especially in low-turnout local elections with many minor offices with little candidate recognition.</p>
+        <p>Additionally, the City Committee allows Ward Leaders to select replacements on the ballot when there are vacancies after the initial primary. These are known as <strong>magic seats</strong>, since selected candidates need only party approval and do not have to campaign to voters.</p>
+      </article>
+
+      <article class="slide" id="ninth-slide">
+        <h2>How Open Wards Help Democracy</h2>
+        <p>"Open Wards" is a reform movement that seeks to make our wards work better for us.</p>
+        <p>In open wards, Committee Persons are empowered to do more than elect the Ward Leader and get out the vote on Election Day. They are formally incorporated into ward decision-making and operations, including voting on endorsements for candidates.</p>
+        <p>This dynamic makes open wards more likely to break with the City Committee's endorsements.</p>
+        <p>Currently, 16 of Philadelphia's 69 Democratic wards are open wards.</p>
+        <p>
+          <span style="color: #009E73;" aria-hidden="true">&#9632;</span>
+          Open Ward<br>
+          <span style="color: #777777;" aria-hidden="true">&#9632;</span>
+          Closed Ward
+        </p>
+        <p>Hover over or tap a ward to see its status and, if open, when it opened.</p>
+      </article>
+
+      <article class="slide" id="tenth-slide">
+        <h2>How Open Wards Got Started</h2>
+        <p>Four wards have been open dating back to the 1960s and 1970s. These are Wards 5, 8, 9, and 27.</p>
+        <p>These wards are clustered around Center City and Chestnut Hill, where progressive veterans of social movements of the 1960s and 1970s tended to congregate in the city.</p>
+      </article>
+
+      <article class="slide" id="eleventh-slide">
+        <h2>One Early Organizing Success</h2>
+        <p>For several decades, the original four were the only open wards in the city and tended to be the most progressive politically.</p>
+        <p>The only ward to open until recently was Ward 30. Demographic changes due to an influx of new professional, middle-class residents led to a dramatic political shift in the neighborhood. A years-long effort to oust the Ward Leader, the chief of staff to Party Chair Bob Brady, finally succeeded in 1998.</p>
+        <p>But the organizing success of Ward 30 did not spread to other wards for the next two decades.</p>
+      </article>
+
+      <article class="slide" id="twelfth-slide">
+        <h2>Progressive Reaction to the Trump Era</h2>
+        <p>In 2015, Mayor Jim Kenney was elected to office with the support of many progressive organizations. The election of Donald Trump a year later to the presidency led to a surge of left-wing political engagement in response.</p>
+        <p>This burgeoning progressive movement translated to the first wave of open ward expansion since the original four in the 1960s and 1970s.</p>
+        <p>Helped by new progressive reform groups like Reclaim Philadelphia, Wards 1, 2, 18, and 48 all voted to open (although some, like Ward 18, remained contested before permanently opening in 2022).</p>
+      </article>
+
+      <article class="slide" id="thirteenth-slide">
+        <h2>Open Wards Surge in 2022</h2>
+        <p>Wards 15, 24, 39A, and 18 (again) kept the progressive momentum going in 2022, voting to open their wards.</p>
+        <p>New progressive organizations like the Riverwards Area Democrats (RAD) began to organize in Wards 18, 25, and 31.</p>
+      </article>
+
+      <article class="slide" id="fourteenth-slide">
+        <h2>Open Wards Expand in 2026</h2>
+        <p>For the 2026 election, a coalition of progressive groups called "Wards That Work" organized to open more wards in pursuit of an explicitly progressive agenda.</p>
+        <p>Wards That Work and other organizing efforts led to victories in Wards 25, 31, 46, and 60.</p>
+      </article>
+
+      <article class="slide" id="fifteenth-slide">
+        <h2>Open Wards Today</h2>
+        <p>Today, 16 of Philadelphia's 69 Democratic wards are open wards. Their influence is small but growing. Some observers speculated that Bob Brady might finally step down following the 2026 election after four decades of running the party. While he insisted on staying on for another term, the establishment acknowledged this growing progressive influence by handing Lauren Rinaldi, a DSA member and Ward 18 Leader, the party's third-ranking position.</p>
+        <p>
+          <span style="color: #009E73;" aria-hidden="true">&#9632;</span>
+          Open Ward<br>
+          <span style="color: #777777;" aria-hidden="true">&#9632;</span>
+          Closed Ward
+        </p>
+        <p>Hover over or tap a ward to see whether it is open or closed and, if open, when it opened.</p>
+        <p><a href="https://github.com/oamartin-upenn/story-map-project/blob/main/README.md">Sources and data citations</a></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/index.js" type="module"></script>
+</body>
+</html>
